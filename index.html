@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>7 Días Contigo ❤️</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="theme-day1">
+<div class="sky-decorations">
+  <span class="floating-cloud cloud-1">☁️</span><span class="floating-cloud cloud-2">🩵</span>
+  <span class="floating-cloud cloud-3">✨</span><span class="floating-cloud cloud-4">☁️</span>
+</div>
+
+<header class="main-header">
+  <h1>7 Días Para Ti ✨</h1>
+  <p class="subtitle">Un pequeño detalle cada día hasta nuestro gran cierre.</p>
+</header>
+
+<nav class="days-nav" id="days-nav" aria-label="Días del calendario">
+  <button class="day-tab" data-day="1">1</button>
+  <button class="day-tab" data-day="2">2</button>
+  <button class="day-tab" data-day="3">3</button>
+  <button class="day-tab" data-day="4">4</button>
+  <button class="day-tab" data-day="5">5</button>
+  <button class="day-tab" data-day="6">6</button>
+  <button class="day-tab" data-day="7">7</button>
+</nav>
+
+<main class="content-container">
+  <svg class="cinnamoroll-mascot" viewBox="0 0 220 110" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <ellipse cx="45" cy="58" rx="36" ry="15" transform="rotate(-18 45 58)" fill="#fff" stroke="#8ecae6" stroke-width="3.5"/>
+    <ellipse cx="175" cy="58" rx="36" ry="15" transform="rotate(18 175 58)" fill="#fff" stroke="#8ecae6" stroke-width="3.5"/>
+    <ellipse cx="110" cy="62" rx="46" ry="34" fill="#fff" stroke="#8ecae6" stroke-width="3.5"/>
+    <ellipse class="eye" cx="91" cy="60" rx="4.5" ry="6" fill="#5aa9e6"/>
+    <ellipse class="eye" cx="129" cy="60" rx="4.5" ry="6" fill="#5aa9e6"/>
+    <ellipse cx="81" cy="69" rx="7" ry="4" fill="#ffb7c5" opacity=".85"/>
+    <ellipse cx="139" cy="69" rx="7" ry="4" fill="#ffb7c5" opacity=".85"/>
+    <path d="M 103 68 Q 106.5 73 110 68 Q 113.5 73 117 68" fill="none" stroke="#5aa9e6" stroke-width="2.5" stroke-linecap="round"/>
+    <ellipse cx="88" cy="95" rx="11" ry="7" fill="#fff" stroke="#8ecae6" stroke-width="3"/>
+    <ellipse cx="132" cy="95" rx="11" ry="7" fill="#fff" stroke="#8ecae6" stroke-width="3"/>
+  </svg>
+
+  <section id="locked-screen" class="card hidden">
+    <div class="lock-icon">🔒</div>
+    <h2>Aún no es momento...</h2>
+    <p>Esta sorpresa se desbloquea el <span id="unlock-date-text"></span>.</p>
+    <div class="countdown" id="countdown-timer">
+      <div><b id="cd-d">00</b><small>días</small></div>
+      <div><b id="cd-h">00</b><small>horas</small></div>
+      <div><b id="cd-m">00</b><small>min</small></div>
+      <div><b id="cd-s">00</b><small>seg</small></div>
+    </div>
+    <p id="cd-ready" class="hidden status-text">¡Ya está disponible! Recarga la página.</p>
+  </section>
+
+  <!-- DÍA 1 -->
+  <section id="day-1" class="day-content card hidden" data-theme="theme-day1">
+    <span class="badge">1 de Diciembre • El Origen</span>
+    <h2>Donde todo comenzó</h2>
+    <p class="letter">Quise hacer este espacio solo para ti. Durante los próximos 7 días tendrás un pequeño espacio nuevo cada mañana. Todo empezó con un momento simple que terminó convirtiéndose en lo mas especial de nuestras vidas.</p>
+
+    <div class="music-box">
+      <p>🎵 <strong>Nuestra mini playlist</strong></p>
+      <div id="artist-tabs" class="artist-tabs" role="tablist" aria-label="Grupos"></div>
+      <ul id="playlist" class="playlist"></ul>
+      <audio id="audio-player" preload="none"></audio>
+      <p class="pl-note">Toca ▶ para escuchar aquí mismo (o el ícono de Spotify para abrirla en la app).</p>
+    </div>
+
+    <div class="interactive-box">
+      <h3>🧩 Mini-Quiz: ¿Qué tanto recuerdas?</h3>
+      <p>Responde bien para desbloquear un recuerdo secreto:</p>
+      <p id="quiz-question" class="quiz-q">¿Cómo fue nuestro primer beso?</p>
+      <div class="quiz-options">
+        <button onclick="checkQuiz(this,false)">Te lo robé</button>
+        <button onclick="checkQuiz(this,true)">Me lo robaste</button>
+        <button onclick="checkQuiz(this,false)">Lo hicimos juntos</button>
+      </div>
+      <p id="quiz-msg" class="status-text"></p>
+      <div id="quiz-reward" class="hidden reward-box">
+        <p>🎉 ¡Sabía que lo recordarías! En ese momento note lo hermosa que eras y no pude resistirme..</p>
+        <img src="fotos/beso.jpg" alt="Nuestro recuerdo" class="polaroid-img">
+      </div>
+    </div>
+  </section>
+
+  <!-- DÍA 2 (Nueva temática: Pequeños Detalles + Raspa y Gana) -->
+  <section id="day-2" class="day-content card hidden" data-theme="theme-day2">
+    <span class="badge">2 de Diciembre • Pequeños Detalles</span>
+    <h2>Cosas simples que me encantan de ti</h2>
+    <p class="letter">No hacen falta grandes planes para que un día sea bonito; a veces basta con esos detalles cotidianos que solo pasan contigo:</p>
+    <ul class="song-list">
+      <li><strong>🩵 En la rutina:</strong> Por la forma en que me haces sonreír sin intentarlo, las tonterias que haces siempre son muy divertidas, tenias razón nunca me aburriria contigo.</li>
+      <li><strong>🌙 De madrugada:</strong> Porque no dejo de pensarte, a pesar de tanto tiempo aun sigo soñando contigo.</li>
+      <li><strong>☁️ Solo por ser tú:</strong> Por la calma, el cariño que me das y que aunque no seamos nada sigues contandome como continuas con tu vida.</li>
+    </ul>
+    <div class="interactive-box">
+      <h3>🪙 Raspa y Gana Digital</h3>
+      <p>Pasa el dedo sobre el recuadro azul para descubrir tu premio de hoy:</p>
+      <div class="scratch-wrapper">
+        <div class="scratch-prize">🍫 Vale por tu dulce o bebida favorita. </div>
+        <canvas id="scratch-canvas" width="320" height="110"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- DÍA 3 (sorpresa, sin spoilers) -->
+  <section id="day-3" class="day-content card hidden" data-theme="theme-day3">
+    <span class="badge">3 de Diciembre • Sorpresa 🎁</span>
+    <h2>Hoy no te voy a decir nada</h2>
+    <p class="letter">Sin pistas, sin spoilers. Hoy lo único que tienes que hacer es una cosa:</p>
+    <button class="big-gift" id="gift-box" aria-label="Caja de regalo">🎁</button>
+    <p class="tap-hint" id="gift-hint">(toca la caja)</p>
+    <div class="gift-alert">
+      <h3>🎁 Misión Especial #1</h3>
+      <p>¿La lavadora esconde algo?, Tal vez.. solo sean cosas mías.. ❤️‍🩹</p>
+    </div>
+    <div class="interactive-box secret-mission">
+      <h3>🔐 Misión secundaria: Contraseña secreta</h3>
+      <p>Contraseña secreta.. Quizás esté cerca de tu corazón</p>
+      <div class="secret-form">
+        <input type="text" id="day3-pass-input" placeholder="Escribe la contraseña..." autocomplete="off">
+        <button type="button" class="btn" id="day3-pass-btn">Desbloquear</button>
+      </div>
+      <p id="day3-pass-msg" class="status-text"></p>
+      <div id="day3-secret-note" class="hidden reward-box final">
+        💌 <strong>Nota secreta:</strong> <span id="day3-note-text">Me importas mucho, recuerdo cuando fuimos a comprarlo, se suponia que iba a comprar solo ropa para mi pero me es imposible no consentirte. Desde entoncen nos ha acompañado a todos lados, tiene muchisimo valor sentimental para mí, espero que tambien puedas valorarlo tanto. Y que estes donde estes, sin importar la distacia, cada que lo uses sientas su calidez, como un abrazo de mi parte a la distacia..❤️‍🩹</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DÍA 4 (mini juegos) -->
+  <section id="day-4" class="day-content card hidden" data-theme="theme-day4">
+    <span class="badge">4 de Diciembre • Cápsula del Tiempo</span>
+    <h2>Mini arcade de nosotros</h2>
+    <p class="letter">Tres juegos, tres pedacitos de nota. Junta los tres para leer el mensaje completo.</p>
+    <p class="progress-pill">Notas: <span id="notes-count">0</span> / 3</p>
+
+    <div class="interactive-box">
+      <h3>🧠 Juego 1: Memoria</h3>
+      <p>Encuentra los pares. Movimientos: <strong id="moves">0</strong></p>
+      <div class="memory-grid" id="memory-grid"></div>
+      <div id="memory-reward" class="hidden reward-box">✨ <strong>Nota 1:</strong> "No importa cuánto tiempo pase,"</div>
+    </div>
+
+    <div class="interactive-box">
+      <h3>💖 Juego 2: Atrapa corazones</h3>
+      <p>Toca 12 corazones en 15 segundos.</p>
+      <div class="hud"><span>⏱️ <b id="catch-time">15</b>s</span><span>💖 <b id="catch-score">0</b>/12</span></div>
+      <div id="catch-area" class="catch-area"><button id="catch-start" class="btn">Empezar</button></div>
+      <div id="catch-reward" class="hidden reward-box">✨ <strong>Nota 2:</strong> "siempre volvería a elegirte"</div>
+    </div>
+
+    <div class="interactive-box">
+      <h3>❓ Juego 3: Trivia de nosotros</h3>
+      <p id="trivia-progress" class="trivia-step">Pregunta 1 de 3</p>
+      <p id="trivia-question" class="quiz-q"></p>
+      <div id="trivia-options" class="quiz-options"></div>
+      <p id="trivia-msg" class="status-text"></p>
+      <div id="word-reward" class="hidden reward-box">✨ <strong>Nota 3:</strong> "a ti. ❤️‍🩹"</div>
+    </div>
+
+    <div id="final-note" class="hidden reward-box final">💌 <em>"Hace 4 años un 4 de diciembre despues de bañarme para ir a trabajar me llego un mensaje que me llevaria a tomar una de las decisiones más importantes de mi vida. ¿Dan, te gusta branye?. —Si me gusta, ¿Pq preguntas?. Que bueno!! Es que tambien le gustas :D. Desde entonces, vivimos miles de aveturas, tuvimos buenos y malos días pero al final siempre Terminábamos juntos, fuiste mi primera en todo y me enseñaste a amar, a madurar y a ser un mejor hombre.. Si me dieran la oportunidad de elegir de nuevo.. No importa cuánto tiempo pase, siempre volvería a elegirte a ti. ❤️‍🩹"</em></div>
+  </section>
+
+  <!-- DÍA 5 (pase VIP, 1 cupón sin poder negarse) -->
+  <section id="day-5" class="day-content card hidden" data-theme="theme-day5">
+    <span class="badge">5 de Diciembre • Pase VIP 🎟️</span>
+    <h2>Hoy tienes un comodín especial</h2>
+    <p class="letter">Hoy tienes un cupón especial guardado para ti: puedes pedirme lo que quieras y no me podré negar. (tiene condiciones)</p>
+
+    <div class="ticket" id="ticket">
+      <div class="ticket-main">
+        <p class="ticket-top">★ CUPÓN VIP ★</p>
+        <h3>Pide lo que quieras</h3>
+        <ul>
+          <li>1 cupón válido para pedir lo que sea</li>
+          <li>Prohibido decir "no"</li>
+          <li>Reclamable en físico conmigo 💝</li>
+        </ul>
+        <div class="stamp" id="stamp">APROBADO</div>
+      </div>
+      <div class="ticket-stub"><span>1 CUPÓN<br>VIP</span></div>
+    </div>
+    <button class="btn" id="stamp-btn">Sellar mi cupón ✨</button>
+
+    <div class="gift-alert vip-border">
+      <h3>🎁 Misión Especial #2</h3>
+      <p>Tu cupón está en físico, en mis manos. Búscame y pídemelo cuando quieras. Puede que sean más de uno. 💌</p>
+    </div>
+  </section>
+
+  <!-- DÍA 6 -->
+  <section id="day-6" class="day-content card hidden" data-theme="theme-day6">
+    <span class="badge">6 de Diciembre • Lo Que Me Encanta De Ti</span>
+    <h2>10 cosas que me gustan de ti</h2>
+    <p class="letter">Toca la tarjeta (o desliza) para ir pasando cada razón:</p>
+
+    <div class="reason-stage">
+      <div class="reason-card" id="reason-card" tabindex="0" role="button">
+        <span id="reason-number">1 / 10</span>
+        <p id="reason-text"></p>
+        <small id="reason-hint">toca para la siguiente 👉</small>
+      </div>
+    </div>
+    <div class="dots" id="reason-dots"></div>
+    <div class="reason-nav">
+      <button class="btn btn-ghost" id="reason-prev">← Anterior</button>
+      <button class="btn" id="reason-next">Siguiente →</button>
+    </div>
+    <div id="reason-final" class="hidden reward-box final">💚 Y esas son solo diez. Tengo muchas más guardadas para ti.</div>
+
+    <div class="teaser-box">⏳ <strong>Pista para mañana:</strong> Prepárate para salir todo el día. Ponte algo cómodo pero lindo, porque mañana es nuestro gran cierre.</div>
+  </section>
+
+  <!-- DÍA 7 -->
+  <section id="day-7" class="day-content card hidden" data-theme="theme-day7">
+    <span class="badge">7 de Diciembre • El Gran Final ✨</span>
+    <h2>Nuestro Día Completo</h2>
+    <p class="letter">Llegamos al día 7. Gracias por compartir tu tiempo, tus risas y tu vida conmigo. ❤️‍🩹</p>
+    <div class="itinerary">
+      <h2>Para La Mujer Que Amo ❤️‍🩹✨</h2>
+      <h3>¿Ultima carta..?</h3>
+      <div>
+
+Cariño, hoy te escribo esta carta con corazón lleno de gratitud por todo lo que hemos sido y por cada instante que compartimos. Decir adiós no borra lo que paso entre nosotros; al contrario, me hace mirar hacia atrás y reconocer lo valioso que fue cada segundo a tu lado, de cada risa, esos días simples donde no teniamos mucho que hacer y de esos momentos que se quedaran grabados en nuestros corazones por siempre.
+
+Gracias por haber estado presente, por tu forma de mirar el mundo, por lo que me enseñaste sin siquiera proponértelo y por haber formado parte de una etapa tan importante de mi vida. Aprecio profundamente cada recuerdo que construimos juntos, incluso los días difíciles, porque también de ellos aprendí a valorar lo que teníamos y a crecer.
+
+Aunque nuestros caminos tomen rumbos distintos, el afecto y las ganas de cuidarte y protegerte siempre van a permanecer. Te deseo de corazón que logres conseguir esa paz que tanto anhelas, que siempre tengas mucha alegría y salud. Y que cada proyecto o paso que des te acerque más a tus deseos y metas. 
+
+Gracias por todo lo compartido, por todas las experiencias juntos y por mostrarme lo hermoso que puede ser el amor. Siempre tendras un lugar especial en mi corazón junto a los recuerdos que vivimos...
+
+Con todo mi amor,
+
+Dani ❤️‍🩹.
+    </div>
+    <div class="gift-alert gold-border">
+      <h3>🎁 Misión Especial #3</h3>
+      <p>Usa tres cosas mias o que te recuerden a mí. El maquillaje cuenta. ✨</p>
+      <h3>🎁 Misión Final</h3>
+      <p>Disfrutar el día juntos, sin que nos gane la nostalgia. ❤️‍🩹</p>
+    </div>
+  </section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
